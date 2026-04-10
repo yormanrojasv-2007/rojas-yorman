@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosotros - Colegio san Nicolas</title>
+    <link rel="stylesheet" href="../css/nosotros.css">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <img src="../img/Escudo_del_colegio-original.jpg" alt="Logo del Colegio">
+                <h1>Colegio san Nicolas</h1>
+            </div>
+            <button class="menu-toggle">☰</button>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="nosotros.html" class="active">Nosotros</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        <section class="section nosotros-intro">
+            <h2>Sobre Nosotros</h2>
+            <p>En el Colegio san Nicolas tenemos una trayectoria de más de [X] años formando estudiantes integrales, con valores sólidos y una educación de calidad. Nuestra misión es inspirar y guiar a cada alumno para que alcance su máximo potencial, en un ambiente seguro, inclusivo y lleno de oportunidades.</p>
+        </section>
+        <section class="section carrusel-section">
+            <h2>Nuestra Institución en Imágenes</h2>
+            <div class="carrusel-container">
+                <div class="carrusel-slides">
+                    <div class="slide active">
+                        <img src="../img/img 1.jpg" alt="celebraciones navideñas">
+                        <div class="slide-info">
+                            <h3>celebraciones navideñas</h3>
+                            <p>El lugar donde compartimos momentos de paz.</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="../img/img2.jpg" alt="dias importantes ">
+                        <div class="slide-info">
+                            <h3>bailes etnicos </h3>
+                            <p>Espacios para aprendes a comvivir con los demas sin importar su color.</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="../img/img3.jpeg" alt="Área de actividades en grupos">
+                        <div class="slide-info">
+                            <h3>Área de actividades en grupos </h3>
+                            <p>Promovemos la actividad física y el trabajo en equipo.</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="../img/img4.jpg" alt="aulas de clase">
+                        <div class="slide-info">
+                            <h3>aulas de clase </h3>
+                            <p>Un espacio para la investigación, los cuales hay que cuidar.</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="../img/img5.jpg" alt="Eventos escolares">
+                        <div class="slide-info">
+                            <h3>Eventos y Celebraciones</h3>
+                            <p>Compartimos momentos especiales que fortalecen nuestra comunidad.</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="carrusel-btn prev-btn">&lt;</button>
+                <button class="carrusel-btn next-btn">&gt;</button>
+                <div class="carrusel-indicators">
+                    <span class="indicator active" data-index="0"></span>
+                    <span class="indicator" data-index="1"></span>
+                    <span class="indicator" data-index="2"></span>
+                    <span class="indicator" data-index="3"></span>
+                    <span class="indicator" data-index="4"></span>
+                </div>
+            </div>
+        </section>
+        <section class="section valores">
+            <h2>Nuestros Valores</h2>
+            <div class="valores-grid">
+                <div class="valor-card">
+                    <h3>Respeto</h3>
+                    <p>Fomentamos el trato digno y amable entre todos los miembros de la comunidad educativa.</p>
+                </div>
+                <div class="valor-card">
+                    <h3>Responsabilidad</h3>
+                    <p>Enseñamos a cumplir con nuestros deberes y compromisos con nosotros mismos y con los demás.</p>
+                </div>
+                <div class="valor-card">
+                    <h3>Solidaridad</h3>
+                    <p>Promovemos la ayuda mutua y el apoyo a quienes más lo necesitan.</p>
+                </div>
+                <div class="valor-card">
+                    <h3>Excelencia</h3>
+                    <p>Buscamos siempre dar lo mejor de nosotros en cada actividad y proyecto.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Colegio [Nombre del Colegio]. Todos los derechos reservados.</p>
+            <p>Dirección: [Dirección del Colegio] | Teléfono: [Teléfono] | Email: [Email de contacto]</p>
+        </div>
+    </footer>
+    <script>
+
+        const slides = document.querySelectorAll('.slide');
+        const indicators = document.querySelectorAll('.indicator');
+        const prevBtn = document.querySelector('.prev-btn');
+        const nextBtn = document.querySelector('.next-btn');
+        let currentIndex = 0;
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            indicators.forEach(indicator => indicator.classList.remove('active'));
+            slides[index].classList.add('active');
+            indicators[index].classList.add('active');
+            currentIndex = index;
+        }
+        prevBtn.addEventListener('click', () => {
+            let newIndex = currentIndex - 1;
+            if (newIndex < 0) newIndex = slides.length - 1;
+            showSlide(newIndex);
+        });
+        nextBtn.addEventListener('click', () => {
+            let newIndex = currentIndex + 1;
+            if (newIndex >= slides.length) newIndex = 0;
+            showSlide(newIndex);
+        });
+
+
+        indicators.forEach(indicator => {
+            indicator.addEventListener('click', () => {
+                const index = parseInt(indicator.dataset.index);
+                showSlide(index);
+            });
+        });
+
+ 
+        const menuToggle = document.querySelector(".menu-toggle");
+        const navUl = document.querySelector("nav ul");
+
+        menuToggle.addEventListener("click", () => {
+            navUl.classList.toggle("active");
+        });
+
+
+        setInterval(() => {
+            let newIndex = currentIndex + 1;
+            if (newIndex >= slides.length) newIndex = 0;
+            showSlide(newIndex);
+        }, 5000); 
+    </script>
+</body>
+</html>

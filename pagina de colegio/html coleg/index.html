@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colegio san Nicolas Página Oficial</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <img src="../img/Escudo_del_colegio-original.jpg" alt="Logo del Colegio">
+                <h1>Colegio san Nicolas</h1>
+            </div>
+            <button class="menu-toggle">☰</button>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Inicio</a></li>
+                    <li><a href="../html coleg/nosotros.html">Nosotros</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h2>Bienvenidos a nuestra institución</h2>
+            <p>En el Colegio [san Nicolas] nos dedicamos a formar estudiantes integrales, con valores y conocimientos para enfrentar los retos del futuro. Aquí podrás acceder a la información de los cuadernos de nuestros docentes y rectores.</p>
+        </section>
+
+
+        <section class="section">
+            <h2>Docentes (6)</h2>
+            <div class="cards-grid" id="docentes-grid">
+                <!-- Las tarjetas se generarán dinámicamente con JavaScript -->
+            </div>
+        </section>
+
+   
+        <section class="section">
+            <h2>Rectores (2)</h2>
+            <div class="cards-grid" id="rectores-grid">
+
+            </div>
+        </section>
+        <div id="selecciones">
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Colegio [san Nicolas]. Todos los derechos reservados.</p>
+            <p>Dirección: [carera 56 # 67-34] | Teléfono: [1234567898] | Email: [san nicolas@]</p>
+        </div>
+    </footer>
+
+    <script>
+ 
+        const docentes = [
+            { id: 1, nombre: "fernando", cargo: "profesor" },
+            { id: 2, nombre: "dino", cargo: "tecnico" },
+            { id: 3, nombre: "isis", cargo: "profesora" },
+            { id: 4, nombre: "felipe", cargo: "tecnico" },
+            { id: 5, nombre: "gonzalo", cargo: "profesor" },
+            { id: 6, nombre: "daniela", cargo: "profesora" }
+        ];
+
+        const rectores = [
+            { id: 7, nombre: "henry", cargo: "Rector" },
+            { id: 8, nombre: "paola", cargo: "Rectora" }
+        ];
+
+    
+        let selecciones = [];
+
+    
+        function generarTarjetas(personas, contenedorId) {
+            const contenedor = document.getElementById(contenedorId);
+            
+            personas.forEach(persona => {
+                const tarjeta = document.createElement("div");
+                tarjeta.className = "card";
+                tarjeta.dataset.id = persona.id;
+                tarjeta.innerHTML = `
+                    <h3>${persona.nombre}</h3>
+                    <p>${persona.cargo}</p>
+                `;
+
+     
+                tarjeta.addEventListener("click", () => {
+                    tarjeta.classList.toggle("selected");
+                    
+       
+                    const id = persona.id;
+                    const index = selecciones.findIndex(item => item.id === id);
+                    
+                    if (index === -1) {
+                        selecciones.push(persona);
+                    } else {
+                        selecciones.splice(index, 1);
+                    }
+                });
+
+                contenedor.appendChild(tarjeta);
+            });
+        }
+
+
+        document.addEventListener("DOMContentLoaded", () => {
+            generarTarjetas(docentes, "docentes-grid");
+            generarTarjetas(rectores, "rectores-grid");
+
+      
+            const btnVerSelecciones = document.getElementById("btn-ver-selecciones");
+            const seccionSelecciones = document.getElementById("selecciones");
+            const listaSelecciones = document.getElementById("lista-selecciones");
+
+            btnVerSelecciones.addEventListener("click", () => {
+      
+                listaSelecciones.innerHTML = "";
+
+           
+                if (selecciones.length === 0) {
+                    const li = document.createElement("li");
+                    li.textContent = "No has seleccionado ningún cuaderno aún.";
+                    listaSelecciones.appendChild(li);
+                } else {
+                    selecciones.forEach(persona => {
+                        const li = document.createElement("li");
+                        li.textContent = `${persona.nombre} - ${persona.cargo}`;
+                        listaSelecciones.appendChild(li);
+                    });
+                }
+
+           
+                seccionSelecciones.style.display = "block";
+            });
+
+    
+            const menuToggle = document.querySelector(".menu-toggle");
+            const navUl = document.querySelector("nav ul");
+
+            menuToggle.addEventListener("click", () => {
+                navUl.classList.toggle("active");
+            });
+        });
+    </script>
+</body>
+</html>
